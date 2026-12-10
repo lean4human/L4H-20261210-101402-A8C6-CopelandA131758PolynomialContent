@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two ranges include their upper endpoints. When m is zero the outer sum contains k = 0, and when n is zero the inner sum contains j = 0 with factorial 0 equal to 1.",
+      "clause": "coefficient-definition",
+      "conclusion": "The Lean definition delivers the rational value a(n,m) from COMMENTS line 324 and FORMULA line 494, with the Laguerre expression substituted.",
+      "definitions": "The inner sum is the ordinary order-zero Laguerre expansion at m−k+1. The outer sum retains the source signs, binomial factor and factorial multiplier.",
+      "dependencies": "The expression uses natural factorials and binomial coefficients coerced into the rationals, together with finite sums. The two-argument LaguerreL in source line 524 confirms the ordinary normalization.",
+      "hypotheses": "At every use in the target, m comes from Fin (n + 1). The outer sum ensures k ≤ m, so natural subtraction represents the same difference as the written formula.",
+      "nonvacuity": "Both finite ranges contain zero and each factorial denominator j! is positive. The coefficient expression therefore gives a well-defined rational at every relevant index.",
+      "quantifiers": "For each natural n and each coefficient index m between zero and n, the outer index k runs from zero through m and the inner index j runs from zero through n.",
+      "scope_and_credit": "Copeland supplies the coefficient formula in OEIS A131758. The ordinary Laguerre expansion makes the source normalization explicit in Lean and follows the archive’s DLMF 18.5.12 reference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The indices 0 and n both belong to Fin (n + 1). When n = 0 they denote the same single position, as required for the constant polynomial.",
+      "clause": "complete-coefficient-row",
+      "conclusion": "The equality at each index gives the coefficient data of the polynomial expansion in COMMENTS line 322, including its constant and highest listed coefficients.",
+      "definitions": "The source polynomial is represented by its complete ordered coefficient row. At a valid index the integer entry is compared in ℚ with the exact value a(n,m).",
+      "dependencies": "The correspondence uses the rational sum a, the natural value of a finite index, and the canonical coercion from integer coefficients to rational numbers.",
+      "hypotheses": "The row is a function taking values in ℤ. Its realization predicate binds every entry to the same polynomial P_n and the same coefficient definition.",
+      "nonvacuity": "Fin (n + 1) has at least one position for every natural n. The integer-to-rational embedding is injective, so the realization condition determines each entry.",
+      "quantifiers": "For a fixed natural n, IsSourceRow tests every m in Fin (n + 1), whose natural values index all n+1 coefficient positions.",
+      "scope_and_credit": "The complete degree-zero-through-degree-n range comes from Copeland’s polynomial expansion. This representation exposes precisely the coefficients whose gcd the conjecture concerns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source begins with P(0,t) = 1 at COMMENTS lines 230 and 240, so the zero-index row has one entry and is within the existence obligation.",
+      "clause": "integer-coefficient-existence",
+      "conclusion": "For each n, the rational coefficient array admits a full integer realization. This expresses the integer-array setting explicitly as the first obligation of the frozen statement.",
+      "definitions": "The witness is an integer-valued function on Fin (n + 1). IsSourceRow states exactly that its entries, viewed as rationals, equal the listed coefficients.",
+      "dependencies": "The statement uses the full finite index type and the rational coefficient formula through IsSourceRow. The cast from ℤ to ℚ preserves each coefficient value.",
+      "hypotheses": "The hypothesis n is a nonnegative integer is encoded by n : ℕ. The existential statement has no further assumption on n or the rational formula.",
+      "nonvacuity": "The unconditional existence conjunct supplies rows at the positive indices used by the content conjunct. The source exhibits integer rows, for example the constant row at zero.",
+      "quantifiers": "The first conjunct quantifies over all natural n, including zero, and requires existence of an integer row realizing all n+1 coefficients for each n.",
+      "scope_and_credit": "Copeland presents an integer polynomial array with a zero-index row. The frozen target follows the archive’s explicit existence convention for that setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries are retained in the fold. For instance the displayed source row at n = 1 contains the zero constant term and the degree-one coefficient 1.",
+      "clause": "nonnegative-row-gcd",
+      "conclusion": "rowContent gives the gcd of the same full coefficient row that appears on the left side of the mathematical statement in the manuscript.",
+      "definitions": "Taking natAbs of the integer entries gives their absolute values as naturals. The finite gcd therefore has the source’s usual nonnegative normalization.",
+      "dependencies": "The definition relies on Mathlib’s finite-set gcd and Int.natAbs. The finite universe agrees with the complete index set of IsSourceRow.",
+      "hypotheses": "This definition accepts every integer-valued row of the prescribed length. In the conjecture, IsSourceRow selects the rows belonging to the source polynomials.",
+      "nonvacuity": "The row always has at least one coordinate. The natural gcd is well-defined for every list of coefficient magnitudes of that length.",
+      "quantifiers": "For every row at a fixed n, Finset.univ takes the gcd over all finite coefficient indices from 0 through n.",
+      "scope_and_credit": "Copeland’s COMMENTS conjecture names the gcd of each polynomial’s coefficients. The README states its nonnegative normalization and uses absolute values in the displayed formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a perfect square, the positive square root survives the inclusive inequality and is counted once. At n = 1 the sole divisor is counted.",
+      "clause": "positive-small-divisors",
+      "conclusion": "D n gives exactly the positive-divisor count A038548(n). The other source expression divides a sum of n over its unordered factor pairs by n and gives that same count.",
+      "definitions": "For positive n, Nat.divisors lists the positive natural divisors of n, and d * d ≤ n is the equivalent integer condition for d at most the square root of n.",
+      "dependencies": "The definition uses the positive-index behavior of Mathlib’s Nat.divisors and finite filtering and cardinality. The source gives the interpretation in the A038548 link title.",
+      "hypotheses": "Positivity is supplied by the enclosing 1 ≤ n guard. This is the domain of the OEIS interpretation and of the expression A060872(n)/n.",
+      "nonvacuity": "At positive n the divisor 1 satisfies 1 * 1 ≤ n, so the set counted by D is nonempty on the entire comparison domain.",
+      "quantifiers": "At every use in the conjecture n is positive. The finite cardinality ranges over each positive divisor d of that same n satisfying d squared at most n.",
+      "scope_and_credit": "Copeland’s conjecture in COMMENTS line 328 explicitly equates A060872(n)/n with A038548(n) for this right-hand value. The archive reads the given index literally.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes n = 1 and all perfect squares. Index zero appears only in the integer-row obligation because the quoted alternative divisor formula has denominator n.",
+      "clause": "universal-content-equality",
+      "conclusion": "The target asserts Copeland’s equality in the affirmative for each positive index. The later TrureTuring declaration takes the negation of the complete conjunction.",
+      "definitions": "The left side is the natural gcd of the complete row. The right side is the A038548 count from the divisor filter evaluated at the same positive n.",
+      "dependencies": "The equality combines the integer-row relation, finite gcd and positive-divisor count with the rational coefficient definition. The target file uses Mathlib for these operations.",
+      "hypotheses": "The positive-index guard and the realization of all the source coefficients are the two hypotheses of the equality conjunct. The existence conjunct supplies realizations.",
+      "nonvacuity": "Each positive n is covered by the existence obligation, and any two realizations agree coefficientwise by injectivity of the integer cast. The universal implication thus addresses the source row.",
+      "quantifiers": "For every natural n with 1 ≤ n, the implication applies to every integer row of length n+1 that realizes the coefficients at n.",
+      "scope_and_credit": "Tom Copeland stated the conjecture in the COMMENTS entry signed on 9 September 2008. The fixed TrureTuring result establishes a later refutation of the joint claim at index 8.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e88bcb65067b7de2ee481cf1139233541df11ae50c04ecf7d2ad69b7d2d826c8",
+  "repository": "lean4human/L4H-20261210-101402-A8C6-CopelandA131758PolynomialContent",
+  "reviewer_operation": "site-review-p-oYer0x6pxUB4DVVKGbsz9vAOSaZz93gFb6dS5wnbU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS A131758 COMMENTS lines 320–328 state the full coefficient expansion and the single content conjecture. The integer array starts at zero in lines 228–254. FORMULA line 494 repeats the coefficient formula and MATHEMATICA line 524 confirms the ordinary Laguerre polynomial. The frozen manuscript and Lean cover all coefficients, unconditional integer-row existence, and the content equality for every positive index. The divisor count and its A060872 quotient are equivalent as stated in the source. The reciprocal-pair suggestion at line 372 leaves the transform order and the desired conclusion unspecified and supplies no further obligation of this conjecture.",
+  "source_digest": "5c7a5a006636eec7b8369a8db892559dc0a131b0caf34c416ef9a1b26f58ec0d",
+  "target_id": "proposition"
+}

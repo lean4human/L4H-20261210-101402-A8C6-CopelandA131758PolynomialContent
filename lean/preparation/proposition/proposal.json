@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "L_n(x)&=\\sum_{j=0}^{n}(-1)^j\\binom{n}{j}\\frac{x^j}{j!},\\\\\na(n,m)&=(-1)^n n!\\sum_{k=0}^{m}(-1)^k\\binom{n+1}{k}L_n(m-k+1),\\\\",
+      "id": "coefficient-definition",
+      "lean_fragment": "def CopelandA131758.a (n m : ℕ) : ℚ :=\n  (-1 : ℚ) ^ n * (Nat.factorial n : ℚ) *\n    ∑ k ∈ Finset.range (m + 1),\n      (-1 : ℚ) ^ k * (Nat.choose (n + 1) k : ℚ) * (∑ j ∈ Finset.range (n + 1),\n        (-1 : ℚ) ^ j * (Nat.choose n j : ℚ) * (m - k + 1 : ℕ) ^ j /\n          (Nat.factorial j : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_n(t)&=\\sum_{m=0}^{n}a(n,m)t^m.\n\\end{aligned}\n$$\nThe coefficient row includes both the degree-zero and degree-$n$ coefficients.",
+      "id": "complete-coefficient-row",
+      "lean_fragment": "def CopelandA131758.IsSourceRow (n : ℕ) (row : Fin (n + 1) → ℤ) : Prop :=\n  ∀ m : Fin (n + 1), (row m : ℚ) = CopelandA131758.a n m.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 0$, the coefficients $a(n,0),\\ldots,a(n,n)$ of $P_n(t)$ are integers.",
+      "id": "integer-coefficient-existence",
+      "lean_fragment": "(∀ n : ℕ, ∃ row : Fin (n + 1) → ℤ, CopelandA131758.IsSourceRow n row)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the nonnegative greatest common divisor of all these coefficients",
+      "id": "nonnegative-row-gcd",
+      "lean_fragment": "def CopelandA131758.rowContent {n : ℕ} (row : Fin (n + 1) → ℤ) : ℕ :=\n  Finset.univ.gcd (fun m => (row m).natAbs)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\#\\bigl\\{d\\in\\mathbb{Z}_{>0}\\colon d\\mid n,\\ d^2\\le n\\bigr\\}",
+      "id": "positive-small-divisors",
+      "lean_fragment": "def CopelandA131758.D (n : ℕ) : ℕ :=\n  (n.divisors.filter (fun d => d * d ≤ n)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Copeland conjectured that for every $n\\ge 1$ the nonnegative greatest common divisor of all these coefficients equals the number of positive divisors of $n$ that are at most $\\sqrt n$. In symbols,\n$$\n\\gcd_{0\\le m\\le n}|a(n,m)|=\\#\\bigl\\{d\\in\\mathbb{Z}_{>0}\\colon d\\mid n,\\ d^2\\le n\\bigr\\}.\n$$\nThe source also writes this divisor count as $\\mathrm{A060872}(n)/n$.",
+      "id": "universal-content-equality",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → ∀ row : Fin (n + 1) → ℤ,\n      CopelandA131758.IsSourceRow n row → CopelandA131758.rowContent row = CopelandA131758.D n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7bc87c309a7e683c374b25d6cf7649c2ab82b022",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the ordinary Laguerre coefficient sum, integer realizations for all natural indices, and the positive-index content equation for the complete row.",
+      "credit": "Tom Copeland stated the conjecture in the OEIS A131758 COMMENTS dated 9 September 2008. The later refutation is credited to the fixed TrureTuring declaration result.",
+      "motivation": "The conjecture predicts the common factor of a polynomial’s entire Laguerre-defined coefficient row from the factor pairs of its index.",
+      "statement": "For every integer $n\\ge 0$, the coefficients $a(n,0),\\ldots,a(n,n)$ of $P_n(t)$ are integers. Copeland conjectured that for every $n\\ge 1$ the nonnegative greatest common divisor of all these coefficients equals the number of positive divisors of $n$ that are at most $\\sqrt n$. In symbols,\n$$\n\\gcd_{0\\le m\\le n}|a(n,m)|=\\#\\bigl\\{d\\in\\mathbb{Z}_{>0}\\colon d\\mid n,\\ d^2\\le n\\bigr\\}.\n$$\nThe source also writes this divisor count as $\\mathrm{A060872}(n)/n$.",
+      "title": "Copeland’s polynomial content conjecture for OEIS A131758"
+    },
+    "zh": {
+      "contribution": "形式化给出普通拉盖尔有限和，要求每个非负下标都存在完整的整数系数行，并对每个正下标及其系数行断言最大公约数等式。",
+      "credit": "Tom Copeland 在署于 2008 年 9 月 9 日的 OEIS A131758 评论中提出猜想，后续否证归于 TrureTuring 的固定声明 result。",
+      "motivation": "猜想试图用下标的正因子对个数，预测由普通拉盖尔多项式定义的整行系数的最大公约数。",
+      "statement": "对每个整数 $n\\ge 0$，$P_n(t)$ 的系数 $a(n,0),\\ldots,a(n,n)$ 均为整数。Copeland 猜想，对每个 $n\\ge 1$，这些系数的非负最大公约数等于 $n$ 的不超过 $\\sqrt n$ 的正因子个数，即\n$$\n\\gcd_{0\\le m\\le n}|a(n,m)|=\\#\\bigl\\{d\\in\\mathbb{Z}_{>0}\\colon d\\mid n,\\ d^2\\le n\\bigr\\}.\n$$\n原文也将这个因子个数写作 $\\mathrm{A060872}(n)/n$。",
+      "title": "Copeland 关于 OEIS A131758 的多项式系数最大公约数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101402-A8C6-CopelandA131758PolynomialContent",
+  "review_scope": {
+    "boundary_cases": "The row at zero falls under integrality, the equality starts at one, the coefficient range includes degrees zero and n, and the divisor test includes the square root at a perfect square.",
+    "correspondence": {
+      "conclusion": "The gcd of the complete integer coefficient row is asserted to equal the A038548 divisor count at the same positive n.",
+      "correspondence": "The sums, indices and arithmetic operations agree with the published finite formula. The integer embedding and finite index type express exactly the full row, and the positive divisor filter implements the square-root bound.",
+      "definitions": "Lean inlines the ordinary Laguerre sum in a, uses IsSourceRow for all n+1 coefficients, takes the natural gcd of their absolute values and counts the positive divisors satisfying d * d ≤ n.",
+      "hypotheses": "The coefficient indices range from 0 through n. Integer rows must exist for all natural n, and each realization at n ≥ 1 is subject to the equality.",
+      "reviewer": "site-review-p-oYer0x6pxUB4DVVKGbsz9vAOSaZz93gFb6dS5wnbU",
+      "scope": "This review covers Copeland’s unnumbered polynomial-content conjecture and its integer-array setting. The documented TrureTuring refutation is later work applying to the same conjunction.",
+      "source_statement": "OEIS A131758 COMMENTS lines 320–328 provide the full polynomial, finite coefficient sum and gcd conjecture. FORMULA line 494 repeats the sum, and the dated signature appears at line 440."
+    },
+    "dependencies": "The target uses Mathlib finite sums and gcd, natural factorials and binomial coefficients, rational arithmetic and the finite set of divisors. The proof candidate imports its fixed TrureTuring declaration separately.",
+    "domains": "Indices are natural numbers, the finite formula is rational-valued, and realizations are integer-valued functions on Fin (n + 1). Both sides of the content equation are natural numbers.",
+    "nonvacuity": "The first conjunct requires an integer realization for every n. Thus the row predicate in the second conjunct has a witness at each positive n, and the source exhibits the first several rows.",
+    "preparer": "site-publication-7bc87c309a7e683c374b25d6cf7649c2ab82b022",
+    "reviewer": "site-review-p-oYer0x6pxUB4DVVKGbsz9vAOSaZz93gFb6dS5wnbU",
+    "source_sha256": "5c7a5a006636eec7b8369a8db892559dc0a131b0caf34c416ef9a1b26f58ec0d",
+    "target_digest": "b2400473965359a7c02dce0f9809409756f2945d4b18930fa7bdb7463921882c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tom Copeland"
+    ],
+    "locator": "COMMENTS, “Conjecture for the polynomial array,” in the comment signed by Tom Copeland on 9 September 2008. The preceding two displays and FORMULA give the coefficients.",
+    "path": "README.md",
+    "prior_credit": "Tom Copeland stated the conjecture in his OEIS comment dated 9 September 2008. The cited TrureTuring declaration refutes the joint assertion using the row at index 8.",
+    "revision": "7bc87c309a7e683c374b25d6cf7649c2ab82b022",
+    "sha256": "5c7a5a006636eec7b8369a8db892559dc0a131b0caf34c416ef9a1b26f58ec0d"
+  },
+  "source_digest": "5c7a5a006636eec7b8369a8db892559dc0a131b0caf34c416ef9a1b26f58ec0d",
+  "sources": {
+    "README.md": {
+      "sha256": "5c7a5a006636eec7b8369a8db892559dc0a131b0caf34c416ef9a1b26f58ec0d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.GCDMonoid.Finset\nimport Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.NumberTheory.Divisors\n\nopen scoped BigOperators\n\n/-- Coefficient of degree m from the finite Laguerre sum in OEIS A131758. -/\ndef CopelandA131758.a (n m : ℕ) : ℚ :=\n  (-1 : ℚ) ^ n * (Nat.factorial n : ℚ) *\n    ∑ k ∈ Finset.range (m + 1),\n      (-1 : ℚ) ^ k * (Nat.choose (n + 1) k : ℚ) * (∑ j ∈ Finset.range (n + 1),\n        (-1 : ℚ) ^ j * (Nat.choose n j : ℚ) * (m - k + 1 : ℕ) ^ j /\n          (Nat.factorial j : ℚ))\n\n/-- An integer row that realizes every coefficient from degree zero through degree n. -/\ndef CopelandA131758.IsSourceRow (n : ℕ) (row : Fin (n + 1) → ℤ) : Prop :=\n  ∀ m : Fin (n + 1), (row m : ℚ) = CopelandA131758.a n m.val\n\n/-- The nonnegative gcd of the absolute values of all coefficients in the row. -/\ndef CopelandA131758.rowContent {n : ℕ} (row : Fin (n + 1) → ℤ) : ℕ :=\n  Finset.univ.gcd (fun m => (row m).natAbs)\n\n/-- A038548 at a positive index, the number of positive divisors at most the square root. -/\ndef CopelandA131758.D (n : ℕ) : ℕ :=\n  (n.divisors.filter (fun d => d * d ≤ n)).card\n\n/-- Copeland's conjecture for the polynomial array of OEIS A131758. -/\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, ∃ row : Fin (n + 1) → ℤ, CopelandA131758.IsSourceRow n row) ∧\n    ∀ n : ℕ, 1 ≤ n → ∀ row : Fin (n + 1) → ℤ,\n      CopelandA131758.IsSourceRow n row → CopelandA131758.rowContent row = CopelandA131758.D n\n",
+    "state": "preparing",
+    "target_digest": "b2400473965359a7c02dce0f9809409756f2945d4b18930fa7bdb7463921882c"
+  },
+  "target_id": "proposition"
+}
