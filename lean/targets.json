@@ -24,6 +24,30 @@
           "value": "该猜想把由拉盖尔多项式定义的系数行的公因数与下标的因子对个数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The row at zero falls under integrality, the equality starts at one, the coefficient range includes degrees zero and n, and the divisor test includes the square root at a perfect square.",
+        "correspondence": {
+          "conclusion": "The gcd of the complete integer coefficient row is asserted to equal the A038548 divisor count at the same positive n.",
+          "correspondence": "The sums, indices and arithmetic operations agree with the published finite formula. The integer embedding and finite index type express exactly the full row, and the positive divisor filter implements the square-root bound.",
+          "definitions": "Lean inlines the ordinary Laguerre sum in a, uses IsSourceRow for all n+1 coefficients, takes the natural gcd of their absolute values and counts the positive divisors satisfying d * d ≤ n.",
+          "hypotheses": "The coefficient indices range from 0 through n. Integer rows must exist for all natural n, and each realization at n ≥ 1 is subject to the equality.",
+          "reviewer": "site-review-p-oYer0x6pxUB4DVVKGbsz9vAOSaZz93gFb6dS5wnbU",
+          "scope": "This review covers Copeland’s unnumbered polynomial-content conjecture and its integer-array setting. The documented TrureTuring refutation is later work applying to the same conjunction.",
+          "source_statement": "OEIS A131758 COMMENTS lines 320–328 provide the full polynomial, finite coefficient sum and gcd conjecture. FORMULA line 494 repeats the sum, and the dated signature appears at line 440."
+        },
+        "dependencies": "The target uses Mathlib finite sums and gcd, natural factorials and binomial coefficients, rational arithmetic and the finite set of divisors. The proof candidate imports its fixed TrureTuring declaration separately.",
+        "domains": "Indices are natural numbers, the finite formula is rational-valued, and realizations are integer-valued functions on Fin (n + 1). Both sides of the content equation are natural numbers.",
+        "evidence": {
+          "audit_sha256": "c422babc952e483f816d8d06440f2f90a21e76a0fa19ca726f36dd3dd84c8840",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e88bcb65067b7de2ee481cf1139233541df11ae50c04ecf7d2ad69b7d2d826c8"
+        },
+        "nonvacuity": "The first conjunct requires an integer realization for every n. Thus the row predicate in the second conjunct has a witness at each positive n, and the source exhibits the first several rows.",
+        "preparer": "site-publication-7bc87c309a7e683c374b25d6cf7649c2ab82b022",
+        "reviewer": "site-review-p-oYer0x6pxUB4DVVKGbsz9vAOSaZz93gFb6dS5wnbU",
+        "source_sha256": "5c7a5a006636eec7b8369a8db892559dc0a131b0caf34c416ef9a1b26f58ec0d",
+        "target_digest": "b2400473965359a7c02dce0f9809409756f2945d4b18930fa7bdb7463921882c"
+      },
       "source": {
         "authors": [
           "Tom Copeland"
@@ -34,7 +58,7 @@
         "revision": "7bc87c309a7e683c374b25d6cf7649c2ab82b022",
         "sha256": "5c7a5a006636eec7b8369a8db892559dc0a131b0caf34c416ef9a1b26f58ec0d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b2400473965359a7c02dce0f9809409756f2945d4b18930fa7bdb7463921882c"
     }
   }
